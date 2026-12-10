@@ -1,0 +1,218 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Public cricket player and optional umpire profile linked to a Firebase Auth UID. Contains no PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "firstName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "lastName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "adjective": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "cricketId": { "type": "string", "minLength": 20, "maxLength": 140 },
+        "cricketIdLower": { "type": "string", "minLength": 20, "maxLength": 140 },
+        "idStyle": { "type": "string", "enum": ["compact", "dotted"] },
+        "role": { "type": "string", "enum": ["Batsman", "Fast Bowler", "Spin Wizard", "All-Rounder", "Wicket-Keeper", "Umpire"] },
+        "city": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "countryCode": { "type": "string", "minLength": 2, "maxLength": 4, "pattern": "^[A-Z]+$" },
+        "countryName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "stateCode": { "type": "string", "minLength": 2, "maxLength": 6, "pattern": "^[A-Z0-9]+$" },
+        "stateName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "jerseyNumber": { "type": "number" },
+        "stateNumberKey": { "type": "string", "maxLength": 20 },
+        "bio": { "type": "string", "maxLength": 140 },
+        "themeStart": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "themeMid": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "themeEnd": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "themeAngle": { "type": "number" },
+        "themePattern": { "type": "string", "enum": ["solid", "stripes", "diagonal", "chevrons", "hex", "diamonds", "lightning", "camo", "pinstripes", "waves", "halftone", "stars"] },
+        "isDiscoverable": { "type": "boolean" },
+        "isUmpire": { "type": "boolean" },
+        "umpireLevel": { "type": "string", "enum": ["", "Club", "Turf Certified", "League"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "firstName", "lastName", "adjective", "cricketId", "cricketIdLower",
+        "idStyle", "role", "city", "bio", "themeStart", "themeMid", "themeEnd",
+        "themeAngle", "isDiscoverable", "isUmpire", "umpireLevel", "createdAt", "updatedAt"
+      ]
+    },
+    "CustomTheme": {
+      "title": "CustomTheme",
+      "description": "User-created custom sunset gradient theme.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerCricketId": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "startColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "midColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "endColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "angle": { "type": "number" },
+        "pattern": { "type": "string", "enum": ["solid", "stripes", "diagonal", "chevrons", "hex", "diamonds", "lightning", "camo", "pinstripes", "waves", "halftone", "stars"] },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerCricketId", "name", "startColor", "midColor", "endColor", "angle", "isPublic", "createdAt"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Cricket squad with join code and custom kit theme.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerCricketId": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "shortCode": { "type": "string", "minLength": 2, "maxLength": 4, "pattern": "^[A-Z0-9]+$" },
+        "joinCode": { "type": "string", "minLength": 5, "maxLength": 12, "pattern": "^[A-Z0-9\\-]+$" },
+        "homeTurf": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "format": { "type": "string", "enum": ["Gully 6s", "Turf T8", "T10", "T20"] },
+        "themeName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "themeStart": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "themeMid": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "themeEnd": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "themeAngle": { "type": "number" },
+        "themePattern": { "type": "string", "enum": ["solid", "stripes", "diagonal", "chevrons", "hex", "diamonds", "lightning", "camo", "pinstripes", "waves", "halftone", "stars"] },
+        "isOpenToJoin": { "type": "boolean" },
+        "wins": { "type": "number" },
+        "losses": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "ownerCricketId", "name", "shortCode", "joinCode", "homeTurf",
+        "format", "themeName", "themeStart", "themeMid", "themeEnd", "themeAngle",
+        "isOpenToJoin", "wins", "losses", "createdAt", "updatedAt"
+      ]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Member entry inside a team roster subcollection.",
+      "type": "object",
+      "properties": {
+        "teamId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "cricketId": { "type": "string", "maxLength": 140 },
+        "role": { "type": "string", "enum": ["Batsman", "Fast Bowler", "Spin Wizard", "All-Rounder", "Wicket-Keeper", "Umpire"] },
+        "jerseyNumber": { "type": "number" },
+        "isCaptain": { "type": "boolean" },
+        "isViceCaptain": { "type": "boolean" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teamId", "uid", "name", "cricketId", "role", "jerseyNumber", "isCaptain", "isViceCaptain", "joinedAt"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Hosted cricket match with live ball-by-ball innings state and optional accepted umpire.",
+      "type": "object",
+      "properties": {
+        "hostUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostCricketId": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "teamAId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "teamBId": { "type": "string", "maxLength": 128 },
+        "teamAName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "teamBName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "teamACode": { "type": "string", "minLength": 2, "maxLength": 4 },
+        "teamBCode": { "type": "string", "minLength": 2, "maxLength": 4 },
+        "format": { "type": "string", "enum": ["Gully 6s", "Turf T8", "T10", "T20"] },
+        "overs": { "type": "number" },
+        "venue": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "scheduledAt": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "stakes": { "type": "string", "maxLength": 120 },
+        "isPublic": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["upcoming", "live", "completed"] },
+        "currentInnings": { "type": "number" },
+        "innings1": { "type": "object" },
+        "innings2": { "type": "object" },
+        "resultText": { "type": "string", "maxLength": 140 },
+        "needsUmpire": { "type": "boolean" },
+        "umpireUid": { "type": "string", "maxLength": 128 },
+        "umpireName": { "type": "string", "maxLength": 80 },
+        "umpireCricketId": { "type": "string", "maxLength": 140 },
+        "umpireLevel": { "type": "string", "enum": ["", "Club", "Turf Certified", "League"] },
+        "umpireStatus": { "type": "string", "enum": ["open", "accepted", "none"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "hostUid", "hostCricketId", "title", "teamAId", "teamBId", "teamAName",
+        "teamBName", "teamACode", "teamBCode", "format", "overs", "venue",
+        "scheduledAt", "stakes", "isPublic", "status", "currentInnings",
+        "innings1", "innings2", "resultText", "createdAt", "updatedAt"
+      ]
+    },
+    "UmpireDecision": {
+      "title": "UmpireDecision",
+      "description": "Live official decision issued by the accepted match umpire.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "umpireUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "umpireName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "umpireCricketId": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "signal": { "type": "string", "enum": ["OUT", "NOT OUT", "WIDE", "NO BALL", "FOUR", "SIX", "FREE HIT", "DEAD BALL", "LEG BYE", "BYE", "THIRD UMPIRE", "OVER COMPLETE"] },
+        "dismissal": { "type": "string", "enum": ["", "Bowled", "Caught", "LBW", "Run Out", "Stumped", "Hit Wicket"] },
+        "innings": { "type": "number" },
+        "overBall": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "note": { "type": "string", "maxLength": 140 },
+        "appliedToScore": { "type": "boolean" },
+        "createdAtMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "matchId", "umpireUid", "umpireName", "umpireCricketId", "signal",
+        "dismissal", "innings", "overBall", "note", "appliedToScore", "createdAtMs", "createdAt"
+      ]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend request or accepted friendship between two player UIDs.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participants": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "toUid", "participants", "status", "createdAt", "updatedAt"]
+    },
+    "StateNumberReservation": {
+      "title": "StateNumberReservation",
+      "description": "State-scoped unique player jersey number lock (e.g. in_up_18 for Madhav Meerut, in_up_5 for Divyansh Ghaziabad).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "cricketId": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "playerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "countryCode": { "type": "string", "minLength": 2, "maxLength": 4, "pattern": "^[A-Z]+$" },
+        "stateCode": { "type": "string", "minLength": 2, "maxLength": 6, "pattern": "^[A-Z0-9]+$" },
+        "jerseyNumber": { "type": "number" },
+        "city": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "cricketId", "playerName", "countryCode", "stateCode", "jerseyNumber", "city", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/players/{uid}": { "schema": { "$ref": "#/entities/PlayerProfile" }, "description": "Public cricket player and umpire profiles (no PII)." },
+    "/stateNumbers/{numKey}": { "schema": { "$ref": "#/entities/StateNumberReservation" }, "description": "State-scoped unique player jersey number locks." },
+    "/themes/{themeId}": { "schema": { "$ref": "#/entities/CustomTheme" }, "description": "User-created custom kit themes and patterns." },
+    "/teams/{teamId}": { "schema": { "$ref": "#/entities/Team" }, "description": "Cricket teams with join codes." },
+    "/teams/{teamId}/members/{memberId}": { "schema": { "$ref": "#/entities/TeamMember" }, "description": "Team roster subcollection." },
+    "/matches/{matchId}": { "schema": { "$ref": "#/entities/Match" }, "description": "Hosted cricket matches." },
+    "/matches/{matchId}/decisions/{decisionId}": { "schema": { "$ref": "#/entities/UmpireDecision" }, "description": "Official real-time decisions broadcast by the match umpire." },
+    "/matches/{matchId}/media/{mediaId}": { "description": "Match photos and video highlights uploaded by hosts, umpires, and players." },
+    "/blogs/{blogId}": { "description": "Crick Blogs posts supporting multi-photo carousels, video reels, match tags, and hashtags." },
+    "/blogs/{blogId}/comments/{commentId}": { "description": "Real-time comments and replies on Crick Blogs." },
+    "/blogSaves/{saveId}": { "description": "Bookmarked blog posts per player." },
+    "/chats/{chatId}": { "description": "1-on-1 real-time chat threads between players and Admin accounts." },
+    "/chats/{chatId}/messages/{messageId}": { "description": "Real-time chat messages." },
+    "/suggestions/{suggestionId}": { "description": "Footer-only player suggestions received and answered by Admins." },
+    "/friendRequests/{requestId}": { "schema": { "$ref": "#/entities/FriendRequest" }, "description": "Participant-scoped friend requests." }
+  }
+}

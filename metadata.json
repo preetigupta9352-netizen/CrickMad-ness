@@ -1,0 +1,8 @@
+{
+  "name": "CrickMad-ness",
+  "description": "Create your @Cricket.Lover@App ID, create or join cricket teams with custom sunset themes, connect with friends, and host live-scored matches on CrickMad-ness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

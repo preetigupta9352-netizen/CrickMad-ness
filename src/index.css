@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-void: #0B0810;
+  --color-surface: #14101C;
+  --color-surface-raised: #1C1626;
+  --color-ink: #F5F1F7;
+  --color-muted: #A69BB3;
+  --color-vice-pink: #FF2E7E;
+  --color-vice-orange: #FF6B35;
+  --color-vice-amber: #FFB156;
+  --color-vice-plum: #2A1938;
+}
+
+@layer base {
+  html {
+    background-color: #0B0810;
+    color: #F5F1F7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #0B0810;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -12%, rgba(255, 46, 126, 0.14), transparent 70%),
+      radial-gradient(ellipse 60% 35% at 92% 18%, rgba(255, 107, 53, 0.09), transparent 65%);
+    background-attachment: fixed;
+    letter-spacing: 0.008em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.vice-gradient {
+  background-image: linear-gradient(115deg, #FF2E7E 0%, #FF6B35 55%, #FFB156 100%);
+}
+
+.vice-gradient-text {
+  background-image: linear-gradient(110deg, #FF5E9C 0%, #FF8547 52%, #FFD07A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pinksh-bright {
+  color: #FF4DC4;
+  text-shadow:
+    0 0 10px rgba(255, 77, 196, 0.85),
+    0 0 24px rgba(255, 46, 126, 0.65),
+    0 0 42px rgba(255, 77, 196, 0.4);
+}
+
+@keyframes logoSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-logo-spin {
+  animation: logoSpin 9s linear infinite;
+}
+
+.group:hover .animate-logo-spin {
+  animation-duration: 2.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-logo-spin {
+    animation: none;
+  }
+}
